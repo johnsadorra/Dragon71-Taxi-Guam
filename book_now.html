@@ -119,5 +119,72 @@ gtag('config', 'AW-820835324');
 </form>
 
 </main>
+  <script>
+
+const bookingForm = document.querySelector('form[action*="formspree.io"]');
+
+bookingForm.addEventListener('submit', async function(e) {
+
+  e.preventDefault();
+
+  const button = bookingForm.querySelector('button[type="submit"]');
+
+  button.disabled = true;
+
+  try {
+
+    const response = await fetch(bookingForm.action, {
+
+      method: 'POST',
+
+      body: new FormData(bookingForm),
+
+      headers: { 'Accept': 'application/json' }
+
+    });
+
+    if (response.ok) {
+
+      if (typeof gtag === 'function') {
+
+        gtag('event', 'conversion', {
+
+          'send_to': 'AW-820835324/nw8YCMOX1YwcEPzns4cD',
+
+          'value': 1.0,
+
+          'currency': 'USD'
+
+        });
+
+      }
+
+      bookingForm.reset();
+
+      alert('Thank you! Your taxi booking request has been received.');
+
+    } else {
+
+      alert('Unable to send your request. Please try again.');
+
+    }
+
+  } catch (error) {
+
+    alert('Connection error. Please contact Dragon 71 Taxi.');
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
+});
+
+</script>
+
 </body>
+
 </html>
+
+
